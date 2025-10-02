@@ -133,3 +133,5 @@ function timeWord(time) {
 
     return response;
 }
+
+module.exports = timeWord;
