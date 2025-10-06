@@ -14,10 +14,20 @@ const createTokenForUser = require('../helpers/createToken');
  *
  */
 
-router.post('/register', async function(req, res, next) {
+router.post('/register', async function (req, res, next) {
   try {
     const { username, password, first_name, last_name, email, phone } = req.body;
-    let user = await User.register({username, password, first_name, last_name, email, phone});
+    // BUG # 1 - handle missing required data
+    if (!username || !password || !first_name || !last_name || !email || !phone) {
+      return res.status(400).json({
+        status: 400,
+        message: [
+          'instance missing required property',
+          'Please provide username, password, first_name, last_name, email, and phone'
+        ]
+      });
+    }
+    let user = await User.register({ username, password, first_name, last_name, email, phone });
     const token = createTokenForUser(username, user.admin);
     return res.status(201).json({ token });
   } catch (err) {
@@ -35,10 +45,10 @@ router.post('/register', async function(req, res, next) {
  *
  */
 
-router.post('/login', async function(req, res, next) {
+router.post('/login', async function (req, res, next) {
   try {
     const { username, password } = req.body;
-    let user = User.authenticate(username, password);
+    let user = await User.authenticate(username, password);
     const token = createTokenForUser(username, user.admin);
     return res.json({ token });
   } catch (err) {

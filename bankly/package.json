@@ -5,7 +5,7 @@
   "main": "app.js",
   "scripts": {
     "test": "jest",
-    "seed": "dropdb bankly && createdb bankly && psql bankly < data.sql && dropdb bankly_test && createdb bankly_test && psql bankly_test < data.sql",
+    "seed": "dropdb --if-exists bankly && createdb bankly && psql bankly < data.sql && dropdb --if-exists bankly_test && createdb bankly_test && psql bankly_test < data.sql",
     "start": "node server.js"
   },
   "keywords": [],
